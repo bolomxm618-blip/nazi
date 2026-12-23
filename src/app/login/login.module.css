@@ -1,0 +1,199 @@
+.page {
+  min-height: 100vh;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 96px 20px 36px;
+  background: #050506;
+  color: #ffffff;
+  overflow: hidden;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.glow {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(650px circle at 50% 35%, rgba(255, 24, 58, 0.24), transparent 62%),
+    radial-gradient(520px circle at 50% 100%, rgba(160, 10, 28, 0.18), transparent 68%);
+}
+
+.brand {
+  position: absolute;
+  top: 26px;
+  left: max(24px, calc((100vw - 1160px) / 2));
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: #ffffff;
+}
+
+.brand img {
+  height: 48px;
+  width: auto;
+  border-radius: 10px;
+  display: block;
+  box-shadow: 0 0 22px rgba(255, 28, 60, 0.35);
+}
+
+.card {
+  width: min(100%, 440px);
+  position: relative;
+  padding: 36px 32px 30px;
+  text-align: center;
+  border-radius: 22px;
+  border: 1px solid rgba(255, 36, 66, 0.42);
+  background: linear-gradient(165deg, rgba(20, 10, 14, 0.96), rgba(8, 8, 10, 0.98));
+  box-shadow:
+    0 24px 80px rgba(0, 0, 0, 0.78),
+    0 0 38px rgba(255, 24, 58, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 42, 72, 0.6);
+  background: rgba(255, 24, 58, 0.14);
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  box-shadow: 0 0 18px rgba(255, 24, 58, 0.28);
+}
+
+.discordMark {
+  width: 60px;
+  height: 60px;
+  margin: 22px auto 16px;
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 45, 75, 0.65);
+  background: rgba(255, 20, 48, 0.14);
+  color: #ff3b57;
+  box-shadow: 0 0 28px rgba(255, 24, 58, 0.35);
+}
+
+.eyebrow {
+  margin: 0;
+  color: #ff3b57;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2.2px;
+  text-shadow: 0 0 14px rgba(255, 36, 66, 0.45);
+}
+
+.card h1 {
+  margin: 8px 0 10px;
+  color: #ffffff;
+  font-size: clamp(28px, 5vw, 34px);
+  font-weight: 900;
+  line-height: 1.12;
+  letter-spacing: -0.9px;
+}
+
+.description {
+  max-width: 330px;
+  margin: 0 auto 24px;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 13.5px;
+  line-height: 1.65;
+}
+
+/* Mata el botón blanco de Discord y lo deja NEÓN ROJO + BLANCO */
+.card :global(button),
+.card :global(a),
+.card :global([role="button"]) {
+  width: 100% !important;
+  min-height: 50px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 10px !important;
+  padding: 13px 18px !important;
+  border-radius: 13px !important;
+  border: 1px solid #ff3b57 !important;
+  background: linear-gradient(135deg, #ff1e3d, #9e0b22) !important;
+  color: #ffffff !important;
+  font-size: 14px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.3px !important;
+  text-decoration: none !important;
+  cursor: pointer !important;
+  box-shadow:
+    0 0 24px rgba(255, 30, 61, 0.52),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28) !important;
+  transition: transform 0.16s ease, box-shadow 0.2s ease, filter 0.2s ease !important;
+}
+
+.card :global(button:hover),
+.card :global(a:hover),
+.card :global([role="button"]:hover) {
+  transform: translateY(-1px) !important;
+  filter: brightness(1.08) !important;
+  box-shadow:
+    0 0 34px rgba(255, 30, 61, 0.78),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4) !important;
+}
+
+.card :global(button:active),
+.card :global(a:active),
+.card :global([role="button"]:active) {
+  transform: translateY(0) !important;
+}
+
+.privacy {
+  max-width: 310px;
+  margin: 18px auto 0;
+  color: rgba(255, 255, 255, 0.52);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 20px;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.2s ease, text-shadow 0.2s ease;
+}
+
+.back:hover {
+  color: #ffffff;
+  text-shadow: 0 0 12px rgba(255, 59, 87, 0.7);
+}
+
+.footer {
+  margin-top: 24px;
+  color: rgba(255, 255, 255, 0.42);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2.2px;
+}
+
+@media (max-width: 520px) {
+  .page {
+    padding: 84px 16px 28px;
+  }
+  .card {
+    padding: 28px 20px 24px;
+    border-radius: 18px;
+  }
+  .brand {
+    top: 18px;
+    left: 18px;
+  }
+}
