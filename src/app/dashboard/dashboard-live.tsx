@@ -18,7 +18,6 @@ import {
   User,
   LifeBuoy,
   Ticket,
-  Users,
   MessageSquare,
   BookOpen,
   Repeat,
@@ -69,7 +68,6 @@ type TabId =
   | "profile"
   | "support"
   | "promo"
-  | "affiliates"
   | "community"
   | "status"
   | "docs";
@@ -174,7 +172,6 @@ const NAV_ITEMS: { id: TabId; label: string; icon: typeof LayoutDashboard }[] = 
   { id: "profile", label: "Mi perfil", icon: User },
   { id: "support", label: "Soporte", icon: LifeBuoy },
   { id: "promo", label: "Códigos promo", icon: Ticket },
-  { id: "affiliates", label: "Afiliados", icon: Users },
   { id: "community", label: "Comunidad", icon: MessageSquare },
   { id: "status", label: "Estado", icon: Activity },
   { id: "docs", label: "Documentación", icon: BookOpen },
@@ -888,18 +885,6 @@ export default function DashboardLive({
               <input value={promoCode} onChange={(e) => setPromoCode(e.target.value)} placeholder="Ej. NAZISFF" style={{ flex: 1, padding: "10px 12px", borderRadius: 10, border: "1px solid rgba(255,255,255,0.14)", background: "rgba(0,0,0,0.35)", color: "#fff" }} />
               <button type="submit" style={btnPrimary}>Aplicar</button>
             </form>
-          </article>
-        )}
-        {activeTab === "affiliates" && (
-          <article className={styles.panel}>
-            <span className={styles.kicker}>REFERIDOS</span>
-            <h3>Afiliados</h3>
-            <div className={styles.licenseRow}>
-              <code className={styles.keyCode}>https://nazischeat.local/?ref={encodeURIComponent(user.name)}</code>
-              <button type="button" className={styles.copyBtn} onClick={() => copyKey("ref", `https://nazischeat.local/?ref=${user.name}`)}>
-                {copiedId === "ref" ? <Check size={14} /> : <Copy size={14} />}
-              </button>
-            </div>
           </article>
         )}
         {activeTab === "community" && <article className={styles.panel}><span className={styles.kicker}>SOCIAL</span><h3>Comunidad</h3><p className={styles.empty}>Novedades y parches de Free Fire en Discord.</p></article>}
